@@ -11,9 +11,13 @@ ENTRY = "Works on my machine means the bug lives in the diff between machines: d
 OUTPUT = "/output/entry.txt"
 
 
+# The gate allows 1-200 UTF-8 characters, not only whitespace.
+MIN_CHARS = 1
+MAX_CHARS = 200
+
+
 def main():
-    # The gate requires 1-200 UTF-8 characters, not only whitespace.
-    if not 1 <= len(ENTRY) <= 200 or not ENTRY.strip():
+    if not MIN_CHARS <= len(ENTRY) <= MAX_CHARS or not ENTRY.strip():
         raise SystemExit("entry must be 1-200 characters")
     os.makedirs("/output", exist_ok=True)
     tmp = "/output/.entry.txt.tmp"
